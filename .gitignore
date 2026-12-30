@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# The full Reactive Resume source export must stay outside this public repository.
+/reactive-resume-export*.json
+/cv-master.json
+/profile-master.json
+.env
+.env.*
+!.env.example

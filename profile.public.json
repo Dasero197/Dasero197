@@ -1,0 +1,337 @@
+{
+  "schema_version": 2,
+  "source": "Reactive Resume export (curated public projection)",
+  "stack_window_days": 730,
+  "github_username": "Dasero197",
+  "display_name": "Dayane S. R. Assogba",
+  "headline": "Développeur Full-Stack & Architecte Systèmes | IA & Big Data",
+  "about": [
+    "Développeur Full-Stack et Architecte Systèmes avec près de 3 ans d’expérience, spécialisé en Python/FastAPI et Dart/Flutter, avec une pratique de Rust et des environnements Docker / CI/CD. Je conçois des applications de bout en bout, de l’architecture logicielle à l’infrastructure de déploiement, et publie des outils open source. Actuellement en Master Professionnel en Intelligence Artificielle et Big Data à ESGIS (Bénin), je développe également Nemo, un assistant académique local-first en Rust qui réunit organisation des cours, extraction PDF, transcription, synthèses assistées par IA et outils de révision."
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/Dasero197"
+    },
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/call_me_ass.rob"
+    }
+  ],
+  "experience": [
+    {
+      "company": "AUTHENTIK EXPRESS (BJ)",
+      "company_description": "",
+      "position": "Ingénieur Logiciel Principal & Architecte Systèmes",
+      "period": "Septembre 2025 - Avril 2026",
+      "description": "Conception intégrale de la plateforme « Authentik Shop » et mise en place de l'infrastructure d'hébergement principale de l'entreprise.\n•\nMontage et durcissement d'un serveur physique propriétaire (sécurité système/réseau, tunneling, redondance) ; orchestration via Docker / Portainer / Dokploy pour l'hébergement multi-projets.\n•\nConception et développement full-stack de la plateforme Authentik Shop et de son écosystème applicatif distribué avec Flutter : architecture applicative, intégration d'API, intégration matérielle (scanners de codes-barres portatifs et intégrés) et intégration de sites e-commerce (Amazon, eBay, AliExpress, etc.) via WebViews pilotées depuis Flutter.\n•\nAdministration complète de la zone DNS (A, MX, CNAME) et des sous-domaines, certificats SSL, serveurs de messagerie et d'API.\n•\nSupervision des pipelines CI/CD et de l'environnement collaboratif de l'équipe technique.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "MUSIC INITIATIVE CREATIVE (CI)",
+      "company_description": "",
+      "position": "Ingénieur Logiciel & Architecte Systèmes (Indépendant)",
+      "period": "Mars 2025 - Aujourd'hui",
+      "description": "Responsable technique global de l'écosystème « Music Market » et des services associés.\n•\nConception d'une plateforme unifiée iOS / Android / Web avec Flutter et Riverpod, intégration d'API tierces, gestion avancée des WebViews et injections JavaScript sur mesure, cache de données en mémoire avec auto-stale et auto-refetch.\n•\nDéveloppement d'outils métiers critiques : gestion logistique des colis, suivi temps réel (sans rechargement), messagerie instantanée d'assistance client.\n•\nDéploiement production de musicmarket.ci, gestion DNS/SSL, administration des serveurs d'entreprise ; images Docker optimisées (cache des couches, bases slim/alpine) pour réduire temps de build et empreinte mémoire.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "ILOD LABS SARL (BJ)",
+      "company_description": "",
+      "position": "Actionnaire Gérant & Responsable Informatique et Opérationnel",
+      "period": "Juillet 2023 - Août 2025",
+      "description": "Direction de l'exploitation informatique et pilotage de la croissance de l'entreprise.\n•\nActionnaire gérant, impliqué dans la stratégie, la coordination des pôles métiers et l'atteinte des objectifs d'affaires.\n•\nConception, déploiement et maintenance de l'ERP/CRM interne « Génius Gestion » (ventes, stocks) avec intégration aux caisses automatiques et imprimantes thermiques ; administration et sauvegarde des bases de données PostgreSQL et MySQL.\n•\nDéveloppement d'une plateforme de menu client en ligne interactive et d'un système de gestion de sessions de jeu à distance (lancement sur machines distantes, monitoring, coupure automatique en fin de session).\n•\nGestion du parc informatique et électronique, du réseau interne, de la messagerie d'entreprise et des services d'hébergement/cloud ; serveur VPN interne pour exposer les services hors du réseau local ; administration des noms de domaine.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "SATURNE INTERNATIONAL (BJ)",
+      "company_description": "",
+      "position": "Responsable des Systèmes d'Information",
+      "period": "Août 2022 - Juillet 2023",
+      "description": "Supervision globale des infrastructures informatiques, du réseau d'entreprise/clients et de la sécurité physique.\n•\nSupervision du câblage, du déploiement et de la configuration des réseaux internet pour plusieurs sites d'entreprise et clients.\n•\nDirection de l'installation et de la configuration de systèmes de vidéosurveillance IP et analogiques sur plusieurs sites.\n•\nPilotage d'équipes techniques et de la maintenance préventive et curative de l'ensemble du parc matériel.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "MISTER JUICY BENIN / CJEPE / IPN BENIN (BJ)",
+      "company_description": "",
+      "position": "Graphiste & Designer Visuel",
+      "period": "Août 2022 - Mai 2023",
+      "description": "Conception graphique, communication visuelle et formation technique.\n•\nConception de supports visuels numériques, animations vidéo et habillage graphique de documents institutionnels.\n•\nFormation de plusieurs groupes d'étudiants en design graphique sur Adobe Illustrator et gestion de projets créatifs en équipe.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "CTS (BJ)",
+      "company_description": "",
+      "position": "Technicien Informatique & Réseaux",
+      "period": "Avril 2022 - Juillet 2022",
+      "description": "Déploiement réseau, câblage structuré et maintenance des systèmes informatiques pour plusieurs clients.\n•\nInstallation et câblage de réseaux informatiques ; configuration de caméras UniFi Protect et analogiques sur plusieurs sites.\n•\nDiagnostic, réparation et maintenance du parc informatique de plusieurs entreprises clientes.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "VIPP INTERSTIS (BJ)",
+      "company_description": "",
+      "position": "Chargé de Clientèle Internationale & Support SAV",
+      "period": "Août 2021 - Janvier 2022",
+      "description": "Support client, gestion du service après-vente et médiation d'urgence, au sein d'une équipe dédiée.\n•\nPrise en charge quotidienne du SAV pour un grand opérateur de télécommunication européen.\n•\nTraitement d'un volume important de réclamations complexes et application rigoureuse des normes de qualité de service.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "CDM SANCTA MARIA (BJ)",
+      "company_description": "",
+      "position": "Stagiaire Académique Technicien en Imagerie Médicale",
+      "period": "Août 2020 - Novembre 2020",
+      "description": "Pratique clinique en imagerie médicale.\n•\nRéalisation des examens de radiographie conventionnelle et de mammographie.\n•\nAssistance aux examens d'échographie et de scanner RX ; accueil et prise en charge des patients.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "CHUD B/A (BJ)",
+      "company_description": "",
+      "position": "Stagiaire Académique Technicien en Imagerie Médicale",
+      "period": "Octobre 2018 - Novembre 2018",
+      "description": "Pratique clinique en imagerie médicale.\n•\nRéalisation des protocoles d'imagerie conventionnelle et application stricte des règles de radioprotection.",
+      "website": "",
+      "roles": []
+    },
+    {
+      "company": "CNHU-HKM (BJ)",
+      "company_description": "",
+      "position": "Stagiaire Académique Technicien en Imagerie Médicale",
+      "period": "Août 2017 - Septembre 2017",
+      "description": "Initiation clinique en milieu hospitalier universitaire.\n•\nDéveloppement de clichés radiographiques et apprentissage du positionnement des patients.",
+      "website": "",
+      "roles": []
+    }
+  ],
+  "education": [
+    {
+      "school": "ESGIS",
+      "degree": "Master Professionnel",
+      "area": "Intelligence Artificielle et Big Data",
+      "grade": "",
+      "period": "En cours",
+      "description": "Master 1 en cours en Intelligence Artificielle et Big Data.",
+      "website": ""
+    },
+    {
+      "school": "EPAC / UAC",
+      "degree": "Licence Professionnelle",
+      "area": "Génie de l'Imagerie Médicale et de la Radiobiologie",
+      "grade": "13.25",
+      "period": "2016 - 2020",
+      "description": "",
+      "website": ""
+    },
+    {
+      "school": "Collège Martin Luther King",
+      "degree": "Baccalauréat Scientifique",
+      "area": "Série D",
+      "grade": "13.13",
+      "period": "2015 - 2016",
+      "description": "",
+      "website": ""
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Spécialisation « Rust Programming »",
+      "issuer": "Coursera (Duke University)",
+      "date": "Octobre 2026",
+      "description": "Programme de spécialisation Duke University composé de 5 cours, achevé en octobre 2026.\nCertificats de cours individuels :\n•\nRust Fundamentals ID : XP64EUP1Z6OP\n•\nData Engineering with Rust ID : CQWVOPFM1TMJ\n•\nRust for DevOps ID : 93P7LOPGL01W\n•\nPython and Rust with Linux Command Line Tools ID : J5R98OZA9MJM\n•\nRust for Large Language Model Operations (LLMOps) ID : 3Q3E87YVRKHF",
+      "website": "https://coursera.org/verify/specialization/7PN6E7HIYS80"
+    },
+    {
+      "title": "Google AI Professional Certificate",
+      "issuer": "Coursera (Google)",
+      "date": "Septembre 2026",
+      "description": "Certificat professionnel Google composé de 8 cours, achevé en septembre 2026.\nCertificats de cours individuels :\n•\nAI Fundamentals ID : RTO90LMWSUIL\n•\nAI for Brainstorming and Planning ID : CX5UPQWDOJID\n•\nAI for Research and Insights ID : Y121HT0TZMTQ\n•\nAI for Writing and Communicating ID : FJLA6U8IHGEY\n•\nAI for Content Creation ID : XU44QGOHL5KQ\n•\nAI for Data Analysis ID : OQAUVKR0VJCY\n•\nAI for App Building ID : JO9VZ3E20DW3\n•\nAI for App Deployme ID : MZFE08ZSTZTF",
+      "website": "https://coursera.org/verify/professional-cert/BSL3BU2DJGT2"
+    },
+    {
+      "title": "Spécialisation « Google AI Essentials »",
+      "issuer": "Coursera (Google)",
+      "date": "Septembre 2026",
+      "description": "Spécialisation Google composée de 5 cours, achevée en septembre 2026.\nCertificats de cours individuels :\n•\nIntroduction to AI ID : 8XPXWIVLT065\n•\nMaximize Productivity With AI Tools ID : NN5RSKTY15JT\n•\nDiscover the Art of Prompting ID : 6XN8DO29IFL1\n•\nUse AI Responsibly ID : 9A8RPMFA989R\n•\nStay Ahead of the AI Curve ID : 15YWDNAC3WIB",
+      "website": "https://coursera.org/verify/specialization/QZ80QRHDZSQC"
+    },
+    {
+      "title": "Spécialisation « Ultimate Guide to FastAPI and Backend Development »",
+      "issuer": "Coursera (Packt)",
+      "date": "Mai 2026",
+      "description": "Spécialisation Packt composée de 3 cours, achevée en mai 2026.\nCertificats de cours individuels :\n•\nIntroduction to FastAPI and Backend Development Fundamentals ID : 6WCTQHRCNCJY\n•\nIntermediate Backend Development with FastAPI ID : BFOQ9UPKT80T\n•\nAdvanced Backend Development, API Testing, and Deployment ID : I3N4Z00T5PFE",
+      "website": "https://coursera.org/verify/specialization/6PXTQEYZXN2V"
+    },
+    {
+      "title": "Professionnel de la relation Client Internationale & SAV",
+      "issuer": "Vipp Interstis Bénin",
+      "date": "Octobre 2021",
+      "description": "",
+      "website": ""
+    },
+    {
+      "title": "Meta Full-Stack Developer Professional Certificate",
+      "issuer": "Coursera (Meta)",
+      "date": "En cours",
+      "description": "",
+      "website": ""
+    },
+    {
+      "title": "Certificat Professionnel Gestion de projet Google",
+      "issuer": "Coursera (Google)",
+      "date": "En cours",
+      "description": "",
+      "website": ""
+    }
+  ],
+  "skills": [
+    {
+      "name": "Architecture & Patterns",
+      "proficiency": "REST API, WebSocket, Async/Await, Microservices, Systèmes distribués, Pub-Sub, Event-Driven, Singleton, JWT, Clean Architecture, Repository Pattern, Dependency Injection, Protobuf, BLoC, MVVM",
+      "keywords": []
+    },
+    {
+      "name": "DevOps, Infrastructures & Outils de Développement",
+      "proficiency": "Docker, Traefik, Dokploy, Portainer, Docksal, CI/CD (GitHub Actions), Git, GitHub, GitLab, Postman, VS Code, Xcode, Android Studio, Wireshark, Locust, Beekeeper Studio, MySQL Workbench, Zed, Google AppSheet",
+      "keywords": []
+    },
+    {
+      "name": "IA appliquée & LLM",
+      "proficiency": "IA générative, ingénierie de prompts, applications assistées par IA, analyse et recherche assistées par IA, usage responsable des outils IA, bases de LLMOps avec Rust",
+      "keywords": []
+    },
+    {
+      "name": "Langages de programmation",
+      "proficiency": "Rust, Python, Dart, JavaScript, SQL, HTML, CSS",
+      "keywords": []
+    },
+    {
+      "name": "Frameworks & Librairies",
+      "proficiency": "FastAPI, Pydantic, SQLAlchemy, Flutter, Riverpod, Typer, Tkinter, Clap",
+      "keywords": []
+    },
+    {
+      "name": "Bases de données & Caches",
+      "proficiency": "PostgreSQL, MySQL, Redis, Firebase",
+      "keywords": []
+    },
+    {
+      "name": "Internet et Réseaux",
+      "proficiency": "Conception d'architectures réseau optimales, câblage structuré et maintenance d'équipements réseaux, LAN, VLAN, Pare-feu, Point d'accès, Portails captifs",
+      "keywords": []
+    },
+    {
+      "name": "Mobile & Multi-plateforme",
+      "proficiency": "Flutter, Dart, Riverpod, iOS/Android/Web, Publication sur les stores (App Store / Play Store), WebView & injections JS natives, Exploitation de maquettes Figma, Responsive design, Accessibilité",
+      "keywords": []
+    },
+    {
+      "name": "Design & Suite Bureautique",
+      "proficiency": "Adobe Illustrator, After Effects, Premiere Pro, Pack Office, Google Workspace",
+      "keywords": []
+    },
+    {
+      "name": "Matériel informatique et électronique générale",
+      "proficiency": "Maintenance et réparation de matériel informatique, électronique, smartphones et ordinateurs, Soudure SMD, Délamination d'écrans",
+      "keywords": []
+    },
+    {
+      "name": "Sécurité et Vidéosurveillance",
+      "proficiency": "Installation, déploiement et maintenance de systèmes de vidéosurveillance d'entreprise et domestique (IP / UniFi Protect & Analogique), Hikvision, UniFi Protect, Caméra PoE, Switch PoE, NVR, DVR",
+      "keywords": []
+    },
+    {
+      "name": "Contrôle d'accès Wi-Fi et distribution locale",
+      "proficiency": "Création et déploiement de portails captifs MikroTik, zones Wi-Fi et réseaux publics",
+      "keywords": []
+    },
+    {
+      "name": "Design et illustration",
+      "proficiency": "Design graphique, création d'éléments visuels numériques et habillage de documents institutionnels, Illustrator, InDesign, After Effects",
+      "keywords": []
+    }
+  ],
+  "spoken_languages": [
+    {
+      "language": "Anglais",
+      "fluency": "Intermédiaire (B2 - Technique)"
+    },
+    {
+      "language": "Français",
+      "fluency": "Langue maternelle"
+    }
+  ],
+  "resume_projects": [
+    {
+      "name": "Nemo | Assistant académique local-first en Rust (GitHub · Public)",
+      "period": "Novembre 2026 - Aujourd’hui",
+      "description": "Conception et développement d’un assistant académique en ligne de commande, écrit en Rust, pour organiser les ressources d’apprentissage et soutenir le travail de révision.\n•\nOrganisation des années académiques, cours et séances dans un espace de travail local ; gestion des documents et recherche dans les contenus.\n•\nExtraction de contenus PDF et transcription de cours audio avec faster-whisper, whisper.cpp ou un service distant selon le moteur configuré.\n•\nPréparation de synthèses (digests) à relire et approuver, génération de questions et de quiz, puis export de supports pédagogiques en PDF.\n•\nArchitecture modulaire Rust ; approche local-first avec fournisseurs IA locaux ou distants facultatifs, exécutions traçables et préservation des fichiers sources.",
+      "website": "https://github.com/Dasero197/nemo"
+    },
+    {
+      "name": "Build It | CLI d'automatisation de builds Flutter multi-flavor (PyPI / GitHub · Public)",
+      "period": "Avril 2026 - Aujourd'hui",
+      "description": "Outil CLI Python (Typer) qui lit la config flavorizr et remplace des suites de commandes flutter build manuelles par une seule commande orchestrée.\n•\nMulti-cible (Android, iOS, Web, Desktop) avec fusion priorisée des dart-defines (CLI > flavor > global) et parallélisation intelligente des builds\n•\nDistribution multi-canal : package PyPI (pip/uv), binaires standalone (PyInstaller), installeurs one-liner Shell/PowerShell, pipeline CI/CD GitHub Actions",
+      "website": "https://github.com/Dasero197/build_it"
+    },
+    {
+      "name": "Dev Stack | Plateforme Docker modulaire pour environnements de développement (GitHub · Public)",
+      "period": "Mai 2026 - Aujourd'hui",
+      "description": "Environnement Docker Compose auto-hébergé regroupant 20+ services de dev, activables à la demande via un système de profils.\n•\nReverse proxy Traefik + portail d'accès centralisé (Homepage, auto-discovery), socle données (PostgreSQL, Redis, MySQL, MongoDB) et suite d'outils (tests API, logs, monitoring, qualité de code) dont Dozzle, Hoppscotch, Excalidraw et Syncthing\n•\nImages slim/alpine et Compose optimisé pour le cache de layers ; sauvegardes automatisées et chiffrées des volumes (S3/WebDAV/local)",
+      "website": "https://github.com/Dasero197/docker_dev_stack"
+    },
+    {
+      "name": "FedaPay Connector | Client Python asynchrone pour paiements Mobile Money & carte (PyPI · Public)",
+      "period": "Novembre 2025 - Aujourd'hui",
+      "description": "Librairie asyncio encapsulant l'API du gateway de paiement FedaPay (Afrique de l'Ouest), avec serveur de webhooks intégré.\n•\nPattern Singleton, validation de signature, persistance et reprise automatique des transactions après redémarrage\n•\nModule bas niveau (Integration) pour CRUD complet sur transactions/événements/soldes ; intégration native au lifecycle FastAPI",
+      "website": "https://pypi.org/project/fedapay-connector/"
+    },
+    {
+      "name": "FastAPI-RTD | Diffusion temps réel distribuée pour microservices et monolith Python (GitHub · Privé)",
+      "period": "Mai 2025 - Aujourd'hui",
+      "description": "Librairie WebSocket pour FastAPI (et frameworks similaires), pensée pour du temps réel mono- ou multi-serveurs.\n•\nRoutage inter-serveurs via Redis et Ether IPC pour scalabilité horizontale à latence minimale\n•\nCiblage granulaire (type d'utilisateur, id, session) indépendant du serveur émetteur, avec authentification JWT et typage strict Pydantic",
+      "website": ""
+    },
+    {
+      "name": "Ether IPC | Communication inter-processus asynchrone chiffrée (GitHub · Privé)",
+      "period": "Avril 2025 - Aujourd'hui",
+      "description": "Librairie IPC (utilisée par FastAPI-RTD pour le routage inter-serveurs) pour échanges sécurisés entre processus locaux ou distribués via un courtier Redis Pub/Sub.\n•\nAuto-découverte dynamique des processus actifs et gestion automatisée des canaux\n•\nChiffrement hybride RSA + AES optionnel de bout en bout",
+      "website": ""
+    }
+  ],
+  "awards": [],
+  "publications": [],
+  "stack": [
+    "Architecture & Patterns",
+    "DevOps, Infrastructures & Outils de Développement",
+    "IA appliquée & LLM",
+    "Langages de programmation",
+    "Frameworks & Librairies",
+    "Bases de données & Caches",
+    "Internet et Réseaux",
+    "Mobile & Multi-plateforme",
+    "Design & Suite Bureautique",
+    "Matériel informatique et électronique générale",
+    "Sécurité et Vidéosurveillance",
+    "Contrôle d'accès Wi-Fi et distribution locale",
+    "Design et illustration"
+  ],
+  "projects": {
+    "featured": [
+      "Dasero197/nemo"
+    ],
+    "excluded": [
+      "Dasero197/Dasero197"
+    ],
+    "auto_discovery": true,
+    "max_projects": 6,
+    "exclude_forks": true,
+    "exclude_archived": true
+  }
+}

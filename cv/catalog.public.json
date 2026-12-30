@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "intro_paragraph": "Pour découvrir les expériences les plus pertinentes selon votre besoin, consultez mon {{cv:fullstack}}, orienté développement full-stack et conception de solutions de bout en bout ; mon {{cv:backend}}, centré sur les API, l’architecture logicielle et l’infrastructure ; ou mon {{cv:mobile}}, consacré aux applications mobiles et à Flutter. Pour une vue d’ensemble de mon parcours professionnel et académique, retrouvez mon {{cv:complete}}.",
+  "documents": [
+    {
+      "id": "fullstack",
+      "title": "CV Full-Stack",
+      "link_label": "CV Full-Stack",
+      "description": "Conception et développement de solutions de bout en bout, du backend aux interfaces utilisateur.",
+      "file": "assets/cv/cv-fullstack-assogba-dayane.pdf",
+      "order": 1
+    },
+    {
+      "id": "backend",
+      "title": "CV Backend",
+      "link_label": "CV Backend",
+      "description": "Développement d’API, architecture logicielle, bases de données et infrastructure.",
+      "file": "assets/cv/cv-backend-assogba-dayane.pdf",
+      "order": 2
+    },
+    {
+      "id": "mobile",
+      "title": "CV Mobile",
+      "link_label": "CV Mobile",
+      "description": "Conception et développement d’applications mobiles et multiplateformes avec Flutter.",
+      "file": "assets/cv/cv-mobile-assogba-dayane.pdf",
+      "order": 3
+    },
+    {
+      "id": "complete",
+      "title": "CV complet",
+      "link_label": "CV complet",
+      "description": "Une vue complète de mon parcours : expériences, projets, formations, certifications et compétences.",
+      "file": "assets/cv/cv-complet-assogba-dayane.pdf",
+      "order": 4
+    }
+  ]
+}

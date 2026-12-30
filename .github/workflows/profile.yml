@@ -1,0 +1,63 @@
+name: Profile
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "profile.public.json"
+      - "README.template.md"
+      - "cv/catalog.public.json"
+      - "assets/cv/**"
+      - "scripts/**"
+      - "tests/**"
+      - ".github/workflows/profile.yml"
+  schedule:
+    # 03:17 UTC = 04:17 in Africa/Porto-Novo (UTC+1).
+    - cron: "17 3 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: profile-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Run tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate README and SVG cards
+        run: python scripts/build_profile.py
+
+      - name: Commit generated files when changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/cards/*.svg
+          if git diff --cached --quiet; then
+            echo "No generated changes."
+            exit 0
+          fi
+          git commit -m "chore(profile): refresh generated profile"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
