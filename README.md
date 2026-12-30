@@ -58,11 +58,11 @@ Développeur Full-Stack et Architecte Systèmes avec près de 3 ans d’expérie
 
 ## Activité récente · dépôts publics
 
+- `30 déc. 2026` · [Dasero197](https://github.com/Dasero197/Dasero197) · [feat: build terminal-style GitHub profile](https://github.com/Dasero197/Dasero197/commit/3b5baa8a306da238789eed2a26e72462d94f3102)
 - `26 déc. 2026` · [nemo](https://github.com/Dasero197/nemo) · [Merge pull request #17 from Dasero197/develop](https://github.com/Dasero197/nemo/commit/529b3c4b5f26d18224791c9d21e6823e8983ee05)
 - `06 déc. 2026` · [nemo_faster_whisper_worker](https://github.com/Dasero197/nemo_faster_whisper_worker) · [feat: add SPDX license handling and tests for license metadata validation](https://github.com/Dasero197/nemo_faster_whisper_worker/commit/7c850fd08e46a5ff0d5294df8de265305699c52a)
 - `01 déc. 2026` · [docker_dev_stack](https://github.com/Dasero197/docker_dev_stack) · [feat: update OmniRoute service configuration to allow localhost access and add new environment variables](https://github.com/Dasero197/docker_dev_stack/commit/3ab59c79b3961a2a34e05dbbe6cf797141562817)
 - `30 juil. 2026` · [build_it](https://github.com/Dasero197/build_it) · [migrate project to uv dependency management and update GitHub Actions workflows](https://github.com/Dasero197/build_it/commit/ff806bc8f5ee0cd2443f7e285a19118d5599d5fd)
-- `04 avr. 2026` · [Postgresql-SemVer](https://github.com/Dasero197/Postgresql-SemVer) · [creation d'une image postgresql 17.9 avec semver preinstallé dans l'environnement](https://github.com/Dasero197/Postgresql-SemVer/commit/b2645954c1b2b624b3ee20574e6eb6fd38e2ff19)
 
 ## Parcours professionnel
 
@@ -234,4 +234,4 @@ Pour découvrir les expériences les plus pertinentes selon votre besoin, consul
 
 <img height="18" alt="Profile views" src="https://komarev.com/ghpvc/?username=Dasero197&style=flat-square&color=6e7681">
 
-<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-30 16:45 UTC.</sub>
+<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-30 20:24 UTC.</sub>
