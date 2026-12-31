@@ -30,6 +30,7 @@ python3 scripts/import_reactive_resume.py ~/Documents/CV/reactive-resume-export.
 ## Données extraites
 
 - Identité professionnelle et titre (`basics.name`, `basics.headline`).
+- Adresse e-mail de contact (`basics.email`), publiée sous forme de lien `mailto:`.
 - Résumé visible.
 - Expériences, entreprises, périodes, descriptions et sous-rôles.
 - Formations, certifications, compétences et mots-clés.
@@ -40,7 +41,7 @@ Les sections personnalisées de types connus sont également parcourues si elles
 
 ## Données exclues par défaut
 
-Le script utilise une liste blanche de champs et ne copie jamais l'objet Reactive Resume complet. Il exclut les e-mails, téléphones, localisation exacte, photo, champs personnalisés personnels, références, intérêts, notes/metadata Reactive Resume, paramètres de mise en page et propriétés inconnues. Les coordonnées reconnues présentes dans les descriptions textuelles sont également filtrées.
+Le script utilise une liste blanche de champs et ne copie jamais l'objet Reactive Resume complet. L'adresse e-mail de l'en-tête est publiée sous forme de lien de contact, conformément au choix éditorial du profil. Les numéros de téléphone, la localisation exacte, la photo, les champs personnalisés personnels, références, intérêts, notes/metadata Reactive Resume, paramètres de mise en page et propriétés inconnues restent exclus. Les coordonnées reconnues présentes dans les descriptions textuelles sont également filtrées. Le numéro de téléphone n'est jamais repris dans le README public ; préfère un canal de contact contrôlé plutôt qu'une ligne téléphonique indexable publiquement.
 
 Cette extraction ne peut pas identifier toute information personnelle rédigée librement. Relis donc le `profile.public.json` généré avant tout commit. Le fichier original ne doit jamais être ajouté au dépôt public.
 

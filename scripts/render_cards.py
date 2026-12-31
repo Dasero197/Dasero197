@@ -5,6 +5,7 @@ from __future__ import annotations
 import html
 import math
 import re
+import shlex
 from pathlib import Path
 from typing import Any
 
@@ -55,68 +56,92 @@ def _wrap(text: str, chars: int, lines: int = 2) -> list[str]:
 
 
 def terminal_card(theme: str, layout: str, profile: dict[str, Any], activity: dict[str, Any] | None) -> str:
+    """Render an animated terminal-style profile from CV and public GitHub data.
+
+    ``focus --current`` and ``uptime --public`` are deliberate presentation commands,
+    not shell programs. Their outputs are populated from the CV projection and the
+    current public GitHub snapshot.
+    """
     colors, width = THEMES[theme], WIDTHS[layout]
     pad = 18 if width < 600 else 24
-    chars = max(24, int((width - pad * 2) / 9.0))
-    name = profile.get("display_name") or "Developer"
-    headline = profile.get("headline") or "Software engineering"
-    about = " ".join(profile.get("about", []))
-    project = (activity or {}).get("repo") or "nemo"
-    commit = (activity or {}).get("message") or "No public commit metadata available"
-    recent = (activity or {}).get("date") or ""
-    stars = int((activity or {}).get("stars_total") or 0)
-    if layout == "compact":
-        lines = [
-            ("cmd", "whoami", "cyan", 14), ("result", name, "text", 18),
-            ("cmd", "focus --current", "cyan", 14), ("result", headline, "green", 16),
-            ("cmd", f"git -C {project} log -1 --oneline", "cyan", 13),
-            ("result", commit, "amber", 15),
-        ]
-    else:
-        lines = [
-            ("cmd", "whoami", "cyan", 14), ("result", name, "text", 19),
-            ("cmd", "focus --current", "cyan", 14), ("result", headline, "green", 17),
-            ("cmd", f"git -C {project} log -1 --oneline", "cyan", 14), ("result", commit, "amber", 16),
-            ("cmd", "uptime --public", "cyan", 14),
-            ("result", f"{stars:,} public stars across owned repositories" + (f" · latest push {recent[:10]}" if recent else ""), "muted", 14),
-        ]
-        if about and width >= 840:
-            lines += [("cmd", "profile --summary", "cyan", 14), ("result", about, "muted", 15)]
-    row_h = 28 if width >= 600 else 27
+    name = str(profile.get("display_name") or "Developer")
+    headline = str(profile.get("headline") or "")
+    activity = activity or {}
+    repo = str(activity.get("repo") or "").strip()
+    commit_message = str(activity.get("message") or "").strip()
+    commit_sha = str(activity.get("sha") or "").strip()
+
+    # The focus is a concise excerpt of the actual CV headline, never a fixed stack.
+    focus = headline.split("|")[-1].strip() if headline else ""
+    if not focus:
+        focus = headline.strip()
+    focus = _clip(focus, 34) or "Focus not specified in CV"
+
+    public_repos = activity.get("public_repos")
+    followers = activity.get("followers")
+    stars_total = activity.get("stars_total")
+    public_metrics = []
+    if public_repos is not None:
+        public_metrics.append(f"{int(public_repos)} repos")
+    if followers is not None:
+        public_metrics.append(f"{int(followers)} followers")
+    if stars_total is not None:
+        public_metrics.append(f"{int(stars_total)} stars")
+    uptime_result = " · ".join(public_metrics) if public_metrics else "Public GitHub metrics unavailable"
+
+    command_size = 12 if width < 600 else 13
+    result_size = 15 if width < 600 else 16
+    lines: list[tuple[str, str, str, int]] = [
+        ("cmd", "whoami", "cyan", command_size),
+        ("result", name, "text", result_size + 3),
+        ("cmd", "focus --current", "cyan", command_size),
+        ("result", focus, "green", result_size + 1),
+    ]
+    if repo and commit_message:
+        git_command = f"git -C {shlex.quote(repo)} log -1 --oneline"
+        git_result = f"{commit_sha} {commit_message}".strip()
+        lines.extend([
+            ("cmd", git_command, "cyan", command_size),
+            ("result", git_result, "amber", result_size),
+        ])
+    lines.extend([
+        ("cmd", "uptime --public", "cyan", command_size),
+        ("result", uptime_result, "muted", result_size),
+    ])
+
+    row_h = 28 if width >= 600 else 26
     top = 62
-    content_height = 22
     rendered = []
     animation_css = []
     cursor = 0.25
-    max_rows = 10 if layout == "wide" else (8 if layout == "medium" else 6)
-    for index, (kind, value, role, size) in enumerate(lines[:max_rows]):
+    content_height = top
+    for index, (kind, value, role, size) in enumerate(lines):
         y = top + index * row_h + 18
         max_chars = max(18, int((width - 2 * pad) / (size * 0.62)))
-        result = _wrap(value, max_chars - (4 if kind == "cmd" else 0), 2 if width >= 600 else 1)
+        display_value = _clip(value, max_chars - (4 if kind == "cmd" else 0))
         if kind == "cmd":
-            result = [_clip(value, chars - 4)]
-        group = []
-        for j, line in enumerate(result):
-            yy = y + j * 19
-            if kind == "cmd":
-                body = f'<tspan fill="{colors["cyan"]}">~ $ </tspan><tspan fill="{colors["text"]}">{_esc(line)}</tspan>'
-            else:
-                body = _esc(line)
-            group.append(f'<text x="{pad}" y="{yy}" fill="{colors[role]}" font-size="{size}" font-weight="{"600" if kind == "result" else "400"}">{body}</text>')
-            content_height = max(content_height, yy + 9)
-        delay = cursor
-        if kind == "cmd":
-            duration = max(0.35, len(value) * 0.022)
-            animation_css.append(f'.line{index}{{animation:show .25s steps(1,end) {delay:.2f}s both}}')
-            cursor += duration + 0.28
+            body = f'<tspan fill="{colors["cyan"]}">~ $ </tspan><tspan fill="{colors["text"]}">{_esc(display_value)}</tspan>'
+            space_attr = ' xml:space="preserve"'
         else:
-            animation_css.append(f'.line{index}{{animation:show .32s steps(1,end) {delay:.2f}s both}}')
-            cursor += 0.30
-        rendered.append(f'<g class="line{index}">{"".join(group)}</g>')
+            body = _esc(display_value)
+            space_attr = ""
+        rendered.append(
+            f'<g class="line{index}"><text x="{pad}" y="{y}" fill="{colors[role]}" '
+            f'font-size="{size}" font-weight="{"600" if kind == "result" else "400"}"{space_attr}>{body}</text></g>'
+        )
+        content_height = max(content_height, y + 9)
+        delay = cursor
+        # Use smooth ease-out (like stack/overview cards) instead of steps(1,end):
+        # discrete opacity jumps on SVG <g> inside <img> can fail to repaint in Chromium/VS Code webviews.
+        animation_css.append(f'.line{index}{{animation:show .28s ease-out {delay:.2f}s both}}')
+        cursor += (max(0.35, len(value) * 0.018) if kind == "cmd" else 0.30) + (0.18 if kind == "cmd" else 0)
+
     height = max(210, content_height + 32)
-    title = "terminal · dayane@dev" if layout != "compact" else "dayane@dev"
+    title_repo = repo or "public"
+    owner = str(activity.get("github_username") or profile.get("github_username") or "developer")
+    title = f"{owner}@github · {title_repo}/"
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-labelledby="title desc">
-<title id="title">{_esc(name)} — terminal profile</title><desc id="desc">{_esc(name)}. { _esc(headline) }. Animated terminal session displaying current focus and recent public activity.</desc>
+<title id="title">{_esc(name)} — terminal profile</title><desc id="desc">{_esc(name)}. { _esc(headline) }. Animated terminal-style profile showing CV identity and focus, the latest available public repository commit, and public GitHub metrics.</desc>
 <style>
 text{{font-family:{FONT};white-space:pre}} .caret{{animation:blink 1s steps(1,end) infinite}} @keyframes blink{{50%{{opacity:0}}}} @keyframes show{{from{{opacity:0}}to{{opacity:1}}}}
 {"".join(animation_css)}
@@ -128,7 +153,6 @@ text{{font-family:{FONT};white-space:pre}} .caret{{animation:blink 1s steps(1,en
 {"".join(rendered)}
 <text x="{pad}" y="{height-13}" font-size="14" fill="{colors['cyan']}">~ $</text><rect class="caret" x="{pad+39}" y="{height-29}" width="8" height="17" fill="{colors['cyan']}"/>
 </svg>'''
-
 
 def stack_card(theme: str, layout: str, languages: list[dict[str, Any]], tools: list[str], window_days: int) -> str:
     colors, width = THEMES[theme], WIDTHS[layout]

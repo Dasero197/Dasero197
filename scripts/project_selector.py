@@ -12,7 +12,7 @@ CATEGORY_RULES = [
     ("ai-data", "IA & données", re.compile(
         r"\b(ai|artificial intelligence|machine learning|llm|whisper|speech|asr|data|geonames|big data|nlp)\b", re.I)),
     ("backend", "Backend & infrastructure", re.compile(
-        r"\b(api|backend|fastapi|server|docker|postgres|postgresql|database|redis|infra|cloud|devops|payment)\b", re.I)),
+        r"\b(api|backend|fastapi|server|docker|postgres|postgresql|database|redis|infra|cloud|devops|payment|paiements?|fedapay)\b", re.I)),
     ("applications", "Applications & produits", re.compile(
         r"\b(mobile|flutter|dart|application|app|web|frontend|interface|ui|build_it)\b", re.I)),
 ]
@@ -27,19 +27,58 @@ def _parse_time(value: str | None) -> float:
         return 0.0
 
 
+def _normalized_project_name(value: Any) -> str:
+    """Normalize package/repository names for conservative cross-registry matching."""
+    return re.sub(r"[-_.]+", "", str(value or "")).casefold()
+
+
 def _resume_project_descriptions(profile: dict[str, Any]) -> dict[str, str]:
     result: dict[str, str] = {}
     for item in profile.get("resume_projects", []):
         if not isinstance(item, dict):
             continue
-        url = str(item.get("website") or "").rstrip("/").lower()
-        if url and "github.com/" in url:
+        url = str(item.get("website") or "").rstrip("/")
+        description = str(item.get("description") or "").strip()
+        if not url or not description:
+            continue
+        if "github.com/" in url.lower():
             slug = url.split("github.com/", 1)[1].split("/", 2)
             if len(slug) >= 2:
-                result[f"{slug[0]}/{slug[1]}"] = item.get("description", "")
-                result[f"{slug[1]}"] = item.get("description", "")
+                result[f"{slug[0]}/{slug[1]}"] = description
+                result[slug[1]] = description
+                result[f"normalized:{_normalized_project_name(slug[1])}"] = description
+        else:
+            # Reactive Resume may link a published Python package rather than its
+            # source repository. Match PyPI's package slug to an identical repo name.
+            from urllib.parse import unquote, urlsplit
+            parsed = urlsplit(url)
+            parts = [unquote(part) for part in parsed.path.split("/") if part]
+            if parsed.netloc.lower() in {"pypi.org", "www.pypi.org"} and len(parts) == 2 and parts[0] == "project":
+                result[f"normalized:{_normalized_project_name(parts[1])}"] = description
     return result
 
+
+def _resume_project_labels(profile: dict[str, Any]) -> dict[str, str]:
+    labels: dict[str, str] = {}
+    for item in profile.get("resume_projects", []):
+        if not isinstance(item, dict):
+            continue
+        name = str(item.get("name") or "").strip()
+        if not name:
+            continue
+        label = name.split("|", 1)[0].strip()
+        url = str(item.get("website") or "").rstrip("/")
+        if "github.com/" in url.lower():
+            slug = url.split("github.com/", 1)[1].split("/", 2)
+            if len(slug) >= 2:
+                labels[f"normalized:{_normalized_project_name(slug[1])}"] = label
+        else:
+            from urllib.parse import unquote, urlsplit
+            parsed = urlsplit(url)
+            parts = [unquote(part) for part in parsed.path.split("/") if part]
+            if parsed.netloc.lower() in {"pypi.org", "www.pypi.org"} and len(parts) == 2 and parts[0] == "project":
+                labels[f"normalized:{_normalized_project_name(parts[1])}"] = label
+    return labels
 
 def _category(repo: dict[str, Any]) -> tuple[str, str]:
     haystack = " ".join([
@@ -94,11 +133,14 @@ def select_projects(snapshot: dict[str, Any], profile: dict[str, Any], limit: in
         limit = 12
 
     descriptions = _resume_project_descriptions(profile)
+    labels = _resume_project_labels(profile)
     projects: list[dict[str, Any]] = []
     for repo in ordered[:limit]:
         full_name = repo.get("full_name", "")
         github_description = str(repo.get("description") or "").strip()
-        resume_description = str(descriptions.get(full_name) or descriptions.get(repo.get("name", "")) or "").strip()
+        normalized_key = f"normalized:{_normalized_project_name(repo.get('name', ''))}"
+        resume_description = str(descriptions.get(full_name) or descriptions.get(repo.get("name", "")) or descriptions.get(normalized_key) or "").strip()
+        display_name = str(labels.get(normalized_key) or repo.get("name", "")).strip()
         generic_descriptions = {"open-source project", "open source project", "project", "repository", "my project"}
         description = resume_description if github_description.lower().rstrip(".") in generic_descriptions and resume_description else (github_description or resume_description)
         # Never show a bare project name with a generic placeholder. Use the CV description
@@ -110,12 +152,69 @@ def select_projects(snapshot: dict[str, Any], profile: dict[str, Any], limit: in
         projects.append({
             **repo,
             "description": description,
+            "display_name": display_name,
             "category_id": category_id,
             "category_title": category_title,
             "featured": full_name in featured or repo.get("name") in featured,
             "latest_commit": latest if isinstance(latest, dict) else {},
         })
     return projects
+
+
+def latest_public_activity(snapshot: dict[str, Any], username: str = "") -> dict[str, Any]:
+    """Choose the most recently worked-on owned public repository for the terminal card.
+
+    Selection uses the latest commit timestamp returned by GitHub. If commit metadata
+    is unavailable for every candidate, fall back to the most recently pushed eligible
+    repository, but do not invent a commit message or SHA. The profile README repository
+    is excluded to avoid the card selecting itself after each profile update.
+    """
+    excluded_profile_repo = f"{username}/{username}".casefold() if username else ""
+    candidates = []
+    for repo in snapshot.get("repositories", []):
+        if not isinstance(repo, dict):
+            continue
+        if repo.get("private") or repo.get("fork") or repo.get("archived"):
+            continue
+        full_name = str(repo.get("full_name") or "")
+        if excluded_profile_repo and full_name.casefold() == excluded_profile_repo:
+            continue
+        candidates.append(repo)
+
+    committed = []
+    for repo in candidates:
+        commit = repo.get("latest_commit") or {}
+        if not isinstance(commit, dict) or not str(commit.get("message") or "").strip():
+            continue
+        committed.append((
+            _parse_time(commit.get("date")) or _parse_time(repo.get("pushed_at")),
+            _parse_time(repo.get("pushed_at")),
+            repo,
+            commit,
+        ))
+
+    if committed:
+        _, _, repo, commit = max(committed, key=lambda item: (item[0], item[1]))
+        return {
+            "repo": str(repo.get("name") or ""),
+            "full_name": str(repo.get("full_name") or ""),
+            "message": str(commit.get("message") or "").splitlines()[0],
+            "sha": str(commit.get("sha") or ""),
+            "date": str(commit.get("date") or ""),
+            "commit_url": str(commit.get("url") or ""),
+        }
+
+    if candidates:
+        repo = max(candidates, key=lambda item: _parse_time(item.get("pushed_at")))
+        return {
+            "repo": str(repo.get("name") or ""),
+            "full_name": str(repo.get("full_name") or ""),
+            "message": "",
+            "sha": "",
+            "date": str(repo.get("pushed_at") or ""),
+            "commit_url": "",
+        }
+    return {}
 
 
 def recent_activity(snapshot: dict[str, Any], limit: int = 5) -> list[dict[str, Any]]:
@@ -129,6 +228,7 @@ def recent_activity(snapshot: dict[str, Any], limit: int = 5) -> list[dict[str, 
                 "repo": repo.get("name", "repository"),
                 "url": repo.get("url", ""),
                 "message": commit.get("message", ""),
+                "sha": commit.get("sha", ""),
                 "date": commit.get("date", ""),
                 "commit_url": commit.get("url", ""),
             })

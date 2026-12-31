@@ -9,7 +9,7 @@
   <img src="./assets/cards/terminal-wide-light.svg" alt="Animated command-line session showing identity, current focus and latest public development activity" width="100%">
 </picture>
 
-<p align="center">[GitHub](https://github.com/Dasero197) · [Instagram](https://instagram.com/call_me_ass.rob)</p>
+<p align="center"><a href="mailto:assogbadayane197@gmail.com">E-mail</a></p>
 
 ---
 
@@ -34,21 +34,26 @@ Développeur Full-Stack et Architecte Systèmes avec près de 3 ans d’expérie
 
 ### Systèmes & outils développeur
 
-- [**nemo**](https://github.com/Dasero197/nemo) · *À la une* — Conception et développement d’un assistant académique en ligne de commande, écrit en Rust, pour organiser les ressources d’apprentissage et soutenir le travail de révision.
+- [**Nemo**](https://github.com/Dasero197/nemo) · *À la une* — Conception et développement d’un assistant académique en ligne de commande, écrit en Rust, pour organiser les ressources d’apprentissage et soutenir le travail de révision.
   - Organisation des années académiques, cours et séances dans un espace de travail local ; gestion des documents et recherche dans les contenus.
   - Extraction de contenus PDF et transcription de cours audio avec faster-whisper, whisper.cpp ou un service distant selon le moteur configuré.
   - Préparation de synthèses (digests) à relire et approuver, génération de questions et de quiz, puis export de supports pédagogiques en PDF.
   - Architecture modulaire Rust ; approche local-first avec fournisseurs IA locaux ou distants facultatifs, exécutions traçables et préservation des fichiers sources.
   <sub>Rust · 0 stars · 0 forks</sub>
 
-- [**build_it**](https://github.com/Dasero197/build_it) — Outil CLI Python (Typer) qui lit la config flavorizr et remplace des suites de commandes flutter build manuelles par une seule commande orchestrée.
+- [**Build It**](https://github.com/Dasero197/build_it) — Outil CLI Python (Typer) qui lit la config flavorizr et remplace des suites de commandes flutter build manuelles par une seule commande orchestrée.
   - Multi-cible (Android, iOS, Web, Desktop) avec fusion priorisée des dart-defines (CLI > flavor > global) et parallélisation intelligente des builds
   - Distribution multi-canal : package PyPI (pip/uv), binaires standalone (PyInstaller), installeurs one-liner Shell/PowerShell, pipeline CI/CD GitHub Actions
   <sub>Python · 0 stars · 0 forks</sub>
 
 ### Backend & infrastructure
 
-- [**docker_dev_stack**](https://github.com/Dasero197/docker_dev_stack) — Environnement Docker Compose auto-hébergé regroupant 20+ services de dev, activables à la demande via un système de profils.
+- [**FedaPay Connector**](https://github.com/Dasero197/fedapay_connector) · *À la une* — Librairie asyncio encapsulant l'API du gateway de paiement FedaPay (Afrique de l'Ouest), avec serveur de webhooks intégré.
+  - Pattern Singleton, validation de signature, persistance et reprise automatique des transactions après redémarrage
+  - Module bas niveau (Integration) pour CRUD complet sur transactions/événements/soldes ; intégration native au lifecycle FastAPI
+  <sub>Python · 0 stars · 0 forks</sub>
+
+- [**Dev Stack**](https://github.com/Dasero197/docker_dev_stack) — Environnement Docker Compose auto-hébergé regroupant 20+ services de dev, activables à la demande via un système de profils.
   - Reverse proxy Traefik + portail d'accès centralisé (Homepage, auto-discovery), socle données (PostgreSQL, Redis, MySQL, MongoDB) et suite d'outils (tests API, logs, monitoring, qualité de code) dont Dozzle, Hoppscotch, Excalidraw et Syncthing
   - Images slim/alpine et Compose optimisé pour le cache de layers ; sauvegardes automatisées et chiffrées des volumes (S3/WebDAV/local)
   <sub>Shell · 0 stars · 1 fork</sub>
@@ -58,11 +63,11 @@ Développeur Full-Stack et Architecte Systèmes avec près de 3 ans d’expérie
 
 ## Activité récente · dépôts publics
 
+- `30 déc. 2026` · [Dasero197](https://github.com/Dasero197/Dasero197) · [chore(profile): refresh generated profile](https://github.com/Dasero197/Dasero197/commit/3bf7191f86e04d12956a23501d84b2e9b4286f2d)
 - `26 déc. 2026` · [nemo](https://github.com/Dasero197/nemo) · [Merge pull request #17 from Dasero197/develop](https://github.com/Dasero197/nemo/commit/529b3c4b5f26d18224791c9d21e6823e8983ee05)
 - `06 déc. 2026` · [nemo_faster_whisper_worker](https://github.com/Dasero197/nemo_faster_whisper_worker) · [feat: add SPDX license handling and tests for license metadata validation](https://github.com/Dasero197/nemo_faster_whisper_worker/commit/7c850fd08e46a5ff0d5294df8de265305699c52a)
 - `01 déc. 2026` · [docker_dev_stack](https://github.com/Dasero197/docker_dev_stack) · [feat: update OmniRoute service configuration to allow localhost access and add new environment variables](https://github.com/Dasero197/docker_dev_stack/commit/3ab59c79b3961a2a34e05dbbe6cf797141562817)
 - `30 juil. 2026` · [build_it](https://github.com/Dasero197/build_it) · [migrate project to uv dependency management and update GitHub Actions workflows](https://github.com/Dasero197/build_it/commit/ff806bc8f5ee0cd2443f7e285a19118d5599d5fd)
-- `04 avr. 2026` · [Postgresql-SemVer](https://github.com/Dasero197/Postgresql-SemVer) · [creation d'une image postgresql 17.9 avec semver preinstallé dans l'environnement](https://github.com/Dasero197/Postgresql-SemVer/commit/b2645954c1b2b624b3ee20574e6eb6fd38e2ff19)
 
 ## Parcours professionnel
 
@@ -174,10 +179,10 @@ Initiation clinique en milieu hospitalier universitaire.
 
 ## Certifications
 
-- **Spécialisation « Rust Programming »** — Coursera (Duke University) · Octobre 2026
-- **Google AI Professional Certificate** — Coursera (Google) · Septembre 2026
-- **Spécialisation « Google AI Essentials »** — Coursera (Google) · Septembre 2026
-- **Spécialisation « Ultimate Guide to FastAPI and Backend Development »** — Coursera (Packt) · Mai 2026
+- [**Spécialisation « Rust Programming »**](https://coursera.org/verify/specialization/7PN6E7HIYS80) — Coursera (Duke University) · Octobre 2026
+- [**Google AI Professional Certificate**](https://coursera.org/verify/professional-cert/BSL3BU2DJGT2) — Coursera (Google) · Septembre 2026
+- [**Spécialisation « Google AI Essentials »**](https://coursera.org/verify/specialization/QZ80QRHDZSQC) — Coursera (Google) · Septembre 2026
+- [**Spécialisation « Ultimate Guide to FastAPI and Backend Development »**](https://coursera.org/verify/specialization/6PXTQEYZXN2V) — Coursera (Packt) · Mai 2026
 - **Professionnel de la relation Client Internationale & SAV** — Vipp Interstis Bénin · Octobre 2021
 - **Meta Full-Stack Developer Professional Certificate** — Coursera (Meta) · En cours
 - **Certificat Professionnel Gestion de projet Google** — Coursera (Google) · En cours
@@ -234,4 +239,4 @@ Pour découvrir les expériences les plus pertinentes selon votre besoin, consul
 
 <img height="18" alt="Profile views" src="https://komarev.com/ghpvc/?username=Dasero197&style=flat-square&color=6e7681">
 
-<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-30 16:45 UTC.</sub>
+<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-30 23:45 UTC.</sub>

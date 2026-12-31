@@ -6,7 +6,7 @@ Le profil reprend la logique terminal sobre de la référence Saatvik sans repro
 
 ## Cartes SVG
 
-- `terminal` : commandes et résultats simulés ; les commandes sont cyan, l'identité claire, le focus vert et le dernier commit violet/ambre. Les résultats utilisent une taille supérieure aux prompts.
+- `terminal` : transcript animé mêlant commandes usuelles (`whoami`, `git -C … log -1 --oneline`) et pseudo-commandes de présentation (`focus --current`, `uptime --public`). Le dépôt affiché est choisi à chaque génération depuis l’activité publique GitHub la plus récente, en excluant le dépôt du profil lui-même ; son dernier commit est repris sans texte ni SHA inventés. L’identité et le focus viennent du CV, les métriques de GitHub. Les commandes sont cyan, l’identité claire, le focus vert et le dernier commit violet/ambre. Le SVG est une illustration pré-rendue, pas un shell interactif ; les résultats utilisent une taille supérieure aux prompts.
 - `stack` : barre segmentée proportionnelle aux octets actuels de langages dans les dépôts publics actifs, puis légende et technologies issues du CV.
 - `overview` : dépôts publics, étoiles, forks et abonnés.
 
@@ -32,7 +32,7 @@ Aucune carte supplémentaire n'est ajoutée à ce stade : terminal, stack et ape
 ## Éléments hérités de l'ancien README
 
 - La présentation personnelle est reprise depuis le résumé Reactive Resume ; la singularité du parcours en imagerie médicale reste présente si elle apparaît dans les sections visibles du CV.
-- Les liens sociaux publics sont préservés ; le lien Instagram déjà présent dans l'ancien README reste proposé par l'import. Les coordonnées e-mail et téléphoniques ne sont pas extraites du CV.
+- Le lien GitHub vers le dépôt courant et Instagram ne sont pas répétés. L'e-mail d'en-tête est rendu comme ancre HTML `mailto:` dont le libellé visible reste « E-mail » ; le numéro de téléphone reste exclu du profil public.
 - La grande collection de badges de technologies est remplacée par la carte mesurée de langages et une liste plus courte de compétences déclarées dans le CV.
 - Les statistiques GitHub existantes sont remplacées par une carte locale de métriques publiques, sans compteur de dépôts privés.
 - Le visitor counter est conservé discrètement.

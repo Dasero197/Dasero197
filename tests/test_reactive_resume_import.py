@@ -76,15 +76,18 @@ class ReactiveResumeImportTests(unittest.TestCase):
         self.assertIn("Rust", result["stack"])
         self.assertIn("Cargo", result["stack"])
 
-    def test_excludes_personal_and_reactive_resume_internal_fields(self):
+    def test_excludes_phone_and_reactive_resume_internal_fields_but_keeps_header_email(self):
         result = extract_public_profile(self.resume, github_username="Dasero197")
         serialized = str(result)
+        self.assertIn("mailto:private@example.invalid", serialized)
+        self.assertIn("https://github.com/Dasero197/nemo", serialized)
         for forbidden in (
-            "private@example.invalid", "+229 00 00 00 00", "Precise private address",
-            "private-photo.jpg", "private custom field", "private notes", "Private reference",
-            "Hidden employer", "Hidden award", "mailto:",
+            "+229 00 00 00 00", "Precise private address", "private-photo.jpg",
+            "private custom field", "private notes", "Private reference",
+            "Hidden employer", "Hidden award", "instagram.com",
         ):
             self.assertNotIn(forbidden, serialized)
+        self.assertFalse(any("github.com/Dasero197" in item["url"] for item in result["links"]))
         self.assertNotIn("picture", result)
         self.assertNotIn("metadata", result)
 
@@ -106,12 +109,14 @@ class ReactiveResumeImportTests(unittest.TestCase):
         resume["sections"]["experience"]["hidden"] = True
         self.assertEqual(extract_public_profile(resume)["experience"], [])
 
-    def test_only_http_links_are_kept(self):
+    def test_public_links_keep_http_and_header_mailto_but_drop_self_and_instagram(self):
         result = extract_public_profile(self.resume)
         urls = [item["url"] for item in result["links"]]
         self.assertIn("https://example.dev", urls)
         self.assertIn("https://linkedin.com/in/dayane", urls)
-        self.assertTrue(all(url.startswith(("http://", "https://")) for url in urls))
+        self.assertIn("mailto:private@example.invalid", urls)
+        self.assertTrue(all(url.startswith(("http://", "https://", "mailto:")) for url in urls))
+        self.assertFalse(any("github.com" in url or "instagram.com" in url for url in urls))
 
     def test_rejects_non_reactive_resume_json(self):
         with self.assertRaises(ValueError):

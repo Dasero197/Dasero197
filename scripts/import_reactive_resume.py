@@ -28,7 +28,6 @@ from urllib.parse import urlsplit, urlunsplit
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "profile.public.json"
 DEFAULT_GITHUB_USERNAME = "Dasero197"
-LEGACY_PUBLIC_LINKS = [("Instagram", "https://instagram.com/call_me_ass.rob")]
 EMAIL_RE = re.compile(r"(?i)\b[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?(?:\.[A-Z0-9](?:[A-Z0-9-]{0,61}[A-Z0-9])?)+\b")
 PHONE_RE = re.compile(r"(?<!\w)(?:\+\d{1,3}[\s().-]*)?(?:\d[\s().-]*){8,13}\d(?!\w)")
 
@@ -300,8 +299,15 @@ def _simple_items(resume: dict[str, Any], section_name: str, fields: tuple[str, 
 
 
 def _links(resume: dict[str, Any], github_username: str, existing: Any) -> list[dict[str, str]]:
+    """Collect useful public links and the e-mail explicitly used for contact.
+
+    GitHub is already the host of this profile, so it is not repeated. Instagram
+    is intentionally not carried forward from the legacy README. Phone numbers
+    remain excluded from public profile output.
+    """
     candidates: list[tuple[str, str]] = []
     basics = resume.get("basics") if isinstance(resume.get("basics"), dict) else {}
+
     website = basics.get("website")
     if isinstance(website, dict):
         url = public_url(website.get("url"))
@@ -309,9 +315,15 @@ def _links(resume: dict[str, Any], github_username: str, existing: Any) -> list[
         if url:
             candidates.append((label, url))
 
+    email = str(basics.get("email") or "").strip()
+    if email and EMAIL_RE.fullmatch(email):
+        candidates.append(("E-mail", f"mailto:{email}"))
+
     for item in _section_items(resume, "profiles"):
         url = _website(item)
         label = _field(item, "network") or _field(item, "username")
+        if label.casefold() in {"github", "instagram"}:
+            continue
         if url and label:
             candidates.append((label, url))
 
@@ -319,14 +331,17 @@ def _links(resume: dict[str, Any], github_username: str, existing: Any) -> list[
         for item in existing:
             if not isinstance(item, dict):
                 continue
-            url = public_url(item.get("url"))
             label = plain_text(item.get("label"))
+            if label.casefold() in {"github", "instagram"}:
+                continue
+            raw_url = str(item.get("url") or "").strip()
+            url = public_url(raw_url)
+            if raw_url.startswith("mailto:"):
+                address = raw_url[7:]
+                url = raw_url if EMAIL_RE.fullmatch(address) else ""
             if url and label:
                 candidates.append((label, url))
 
-    # Preserve the Instagram link already present in the published README.
-    candidates.extend(LEGACY_PUBLIC_LINKS)
-    candidates.append(("GitHub", f"https://github.com/{github_username}"))
     seen: set[str] = set()
     result: list[dict[str, str]] = []
     for label, url in candidates:
@@ -335,7 +350,6 @@ def _links(resume: dict[str, Any], github_username: str, existing: Any) -> list[
             result.append({"label": label, "url": url})
     return result
 
-
 def extract_public_profile(
     resume: dict[str, Any],
     existing_profile: dict[str, Any] | None = None,
@@ -343,7 +357,7 @@ def extract_public_profile(
 ) -> dict[str, Any]:
     """Create the public projection while retaining GitHub-specific project rules.
 
-    Deliberately excluded from the output: email, phone, exact location, picture,
+    Deliberately excluded from the output: phone, exact location, picture,
     custom fields, references, interests, metadata/notes, hidden sections/items,
     and all unknown Reactive Resume properties. Recognizable e-mail addresses and
     phone numbers embedded in rich-text fields are redacted as an extra safeguard.
@@ -447,7 +461,7 @@ def main(argv: list[str] | None = None) -> int:
         "resume_projects": len(profile["resume_projects"]),
     }
     print(json.dumps({"output": str(destination), "github_username": profile["github_username"], "extracted": counts,
-                      "privacy": "contact details, exact location, photo, metadata, references and hidden items excluded",
+                      "privacy": "phone, exact location, photo, metadata, references and hidden items excluded; header e-mail is included as a public contact link",
                       "written": not args.check}, ensure_ascii=False, indent=2))
     if not args.check:
         _atomic_write_json(destination, profile)

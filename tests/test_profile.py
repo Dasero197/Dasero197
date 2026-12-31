@@ -6,7 +6,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
 from build_profile import _experience_section, _projects_section, _skills_section
-from scripts.project_selector import language_shares, select_projects, technology_tools
+from scripts.project_selector import latest_public_activity, language_shares, select_projects, technology_tools
 from scripts.render_cards import THEMES, WIDTHS, stack_card, terminal_card, overview_card
 
 
@@ -64,6 +64,32 @@ class ProjectSelectionTests(unittest.TestCase):
         profile["projects"] = {"featured": ["Dasero197/nemo"], "excluded": ["Dasero197/nemo"], "auto_discovery": True}
         projects = select_projects(self.snapshot, profile)
         self.assertNotIn("Dasero197/nemo", [item["full_name"] for item in projects])
+
+    def test_terminal_activity_uses_latest_public_repo_and_excludes_profile_repo(self):
+        snapshot = {"repositories": [
+            {"name": "profile", "full_name": "Dayane/Dayane", "pushed_at": "2026-12-30T12:00:00Z",
+             "latest_commit": {"message": "docs: update profile", "date": "2026-12-30T12:00:00Z", "sha": "profile1"}},
+            {"name": "older", "full_name": "Dayane/older", "pushed_at": "2026-12-28T12:00:00Z",
+             "latest_commit": {"message": "fix: older work", "date": "2026-12-28T12:00:00Z", "sha": "older123"}},
+            {"name": "active-service", "full_name": "Dayane/active-service", "pushed_at": "2026-12-29T12:00:00Z",
+             "latest_commit": {"message": "feat: latest work", "date": "2026-12-29T12:00:00Z", "sha": "latest123"}},
+            {"name": "private", "full_name": "Dayane/private", "private": True,
+             "latest_commit": {"message": "private work", "date": "2026-12-31T12:00:00Z", "sha": "private1"}},
+        ]}
+        selected = latest_public_activity(snapshot, "Dayane")
+        self.assertEqual(selected["repo"], "active-service")
+        self.assertEqual(selected["sha"], "latest123")
+        self.assertEqual(selected["message"], "feat: latest work")
+
+    def test_terminal_activity_falls_back_to_recently_pushed_public_repo_without_fake_commit(self):
+        snapshot = {"repositories": [
+            {"name": "old-service", "full_name": "Dayane/old-service", "pushed_at": "2026-12-20T12:00:00Z", "latest_commit": {}},
+            {"name": "current-service", "full_name": "Dayane/current-service", "pushed_at": "2026-12-29T12:00:00Z", "latest_commit": {}},
+        ]}
+        selected = latest_public_activity(snapshot, "Dayane")
+        self.assertEqual(selected["repo"], "current-service")
+        self.assertEqual(selected["message"], "")
+        self.assertEqual(selected["sha"], "")
 
     def test_language_shares_use_public_active_repositories(self):
         result = language_shares(self.snapshot, 730)
@@ -123,16 +149,28 @@ class ReadmePresentationTests(unittest.TestCase):
 
 class SvgCardTests(unittest.TestCase):
     def setUp(self):
-        self.profile = {"display_name": "Dayane", "headline": "Systems · Rust · AI", "about": ["Builds software tools."]}
-        self.activity = {"repo": "nemo", "message": "feat: improve engine", "date": "2026-12-30", "stars_total": 12}
+        self.profile = {"display_name": "Dayane", "github_username": "Dasero197", "headline": "Systems · Rust · AI", "about": ["Builds software tools."]}
+        self.activity = {
+            "repo": "fedapay_connector", "message": "feat: improve async client", "sha": "a1b2c3d4",
+            "date": "2026-12-30", "public_repos": 8, "followers": 3, "stars_total": 12,
+        }
         self.stats = {"repositories": 8, "stars": 12, "forks": 2, "followers": 3}
 
     def test_terminal_results_have_higher_visual_priority(self):
         svg = terminal_card("dark", "wide", self.profile, self.activity)
         self.assertIn('font-size="19"', svg)
-        self.assertIn("feat: improve engine", svg)
-        self.assertIn("~ $ ", svg)
         self.assertIn("whoami", svg)
+        self.assertIn("Dayane", svg)
+        self.assertIn("focus --current", svg)
+        self.assertIn("Systems · Rust · AI", svg)
+        self.assertIn("git -C fedapay_connector log -1 --oneline", svg)
+        self.assertIn("a1b2c3d4 feat: improve async client", svg)
+        self.assertIn("uptime --public", svg)
+        self.assertIn("8 repos · 3 followers · 12 stars", svg)
+        self.assertIn("~ $ ", svg)
+        self.assertNotIn("nemo", svg)
+        self.assertNotIn("echo Dayane", svg)
+        self.assertNotIn("printf", svg)
         self.assertNotIn("❯", svg)
         self.assertIn("@media(prefers-reduced-motion:reduce)", svg)
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -57,16 +58,20 @@ def _links(profile: dict[str, Any]) -> str:
     for item in profile.get("links", []):
         if not isinstance(item, dict):
             continue
-        label, url = _md(item.get("label")), str(item.get("url") or "").strip()
-        if label and url.startswith(("https://", "http://")) and url not in seen:
-            values.append(f"[{label}]({url})")
+        label = _md(item.get("label"))
+        url = str(item.get("url") or "").strip()
+        if label.casefold() in {"github", "instagram"}:
+            continue
+        safe_url = url.startswith(("https://", "http://")) or (
+            url.startswith("mailto:") and re.fullmatch(r"mailto:[^\s<>@]+@[^\s<>@]+", url)
+        )
+        if label and safe_url and url not in seen:
+            # The links placeholder is inside a raw HTML paragraph in the template.
+            # Emit real HTML anchors so GitHub renders a clickable label, not Markdown.
+            values.append(f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>')
             seen.add(url)
-    username = profile.get("github_username", "Dasero197")
-    github = f"https://github.com/{username}"
-    if github not in seen:
-        values.insert(0, f"[GitHub]({github})")
-    return " · ".join(values)
-
+    # The email address is only the mailto destination; the visible label stays "E-mail".
+    return "<br>\n".join(values)
 
 def _about(profile: dict[str, Any]) -> str:
     parts = [str(value).strip() for value in profile.get("about", []) if str(value).strip()]
@@ -99,7 +104,7 @@ def _projects_section(projects: list[dict[str, Any]]) -> str:
             continue
         output.append(f"### {members[0]['category_title']}\n")
         for project in members:
-            name = _md(project.get("name"))
+            name = _md(project.get("display_name") or project.get("name"))
             url = project.get("url", "")
             parts = _description_parts(project.get("description"))
             description = parts[0] if parts else ""
@@ -205,11 +210,12 @@ def _certifications_section(profile: dict[str, Any]) -> str:
         title = _md(item.get("title"))
         issuer = _md(item.get("issuer"))
         date = _md(item.get("date"))
+        website = str(item.get("website") or "").strip()
         if title:
+            title_text = f"[**{title}**]({website})" if website.startswith(("https://", "http://")) else f"**{title}**"
             detail = " · ".join(value for value in (issuer, date) if value)
-            output.append(f"- **{title}**" + (f" — {detail}" if detail else ""))
+            output.append(f"- {title_text}" + (f" — {detail}" if detail else ""))
     return "\n".join(output)
-
 
 def _skill_terms(item: dict[str, Any]) -> tuple[list[str], str]:
     keywords = item.get("keywords", [])
@@ -321,20 +327,29 @@ def build(offline_data: str | None = None) -> dict[str, Any]:
     languages = project_selector.language_shares(snapshot, window_days)
     tools = project_selector.technology_tools(profile, projects)
     activity = project_selector.recent_activity(snapshot)
-    latest = activity[0] if activity else {}
+    latest = project_selector.latest_public_activity(snapshot, username)
     stars_total = sum(int(repo.get("stars") or 0) for repo in snapshot.get("repositories", []) if not repo.get("fork") and not repo.get("private"))
     public_repos = [repo for repo in snapshot.get("repositories", []) if not repo.get("private") and not repo.get("fork") and not repo.get("archived")]
+    user_data = snapshot.get("user") or {}
+    public_repo_count = user_data.get("public_repos")
+    if public_repo_count is None:
+        public_repo_count = sum(1 for repo in snapshot.get("repositories", []) if not repo.get("private"))
     stats = {
-        "repositories": len(public_repos),
+        "repositories": int(public_repo_count),
         "stars": stars_total,
         "forks": sum(int(repo.get("forks") or 0) for repo in public_repos),
-        "followers": int((snapshot.get("user") or {}).get("followers") or 0),
+        "followers": int(user_data.get("followers") or 0),
     }
     activity_card = {
-        "repo": latest.get("repo") or (projects[0].get("name") if projects else "nemo"),
-        "message": latest.get("message") or "Public repositories and developer tools",
+        "repo": latest.get("repo", ""),
+        "full_name": latest.get("full_name", ""),
+        "message": latest.get("message", ""),
+        "sha": latest.get("sha", ""),
         "date": latest.get("date", ""),
         "stars_total": stars_total,
+        "public_repos": int(public_repo_count),
+        "followers": int(user_data.get("followers") or 0),
+        "github_username": str(user_data.get("login") or username),
     }
     cards = render_cards.render_all(CARDS_PATH, profile, stats, languages, tools, activity_card, window_days)
 

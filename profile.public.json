@@ -10,12 +10,8 @@
   ],
   "links": [
     {
-      "label": "GitHub",
-      "url": "https://github.com/Dasero197"
-    },
-    {
-      "label": "Instagram",
-      "url": "https://instagram.com/call_me_ass.rob"
+      "label": "E-mail",
+      "url": "mailto:assogbadayane197@gmail.com"
     }
   ],
   "experience": [
@@ -324,7 +320,8 @@
   ],
   "projects": {
     "featured": [
-      "Dasero197/nemo"
+      "Dasero197/nemo",
+      "Dasero197/fedapay_connector"
     ],
     "excluded": [
       "Dasero197/Dasero197"
