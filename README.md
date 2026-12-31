@@ -63,7 +63,7 @@ Développeur Full-Stack et Architecte Systèmes avec près de 3 ans d’expérie
 
 ## Activité récente · dépôts publics
 
-- `31 déc. 2026` · [Dasero197](https://github.com/Dasero197/Dasero197) · [Merge branch 'main' of https://github.com/Dasero197/Dasero197](https://github.com/Dasero197/Dasero197/commit/86a66882bc430c2a4974e91572ba9fabbf31d7c7)
+- `31 déc. 2026` · [Dasero197](https://github.com/Dasero197/Dasero197) · [chore(profile): refresh generated profile](https://github.com/Dasero197/Dasero197/commit/2e2088d113aaff87194d5e2d398fc44f43280c97)
 - `26 déc. 2026` · [nemo](https://github.com/Dasero197/nemo) · [Merge pull request #17 from Dasero197/develop](https://github.com/Dasero197/nemo/commit/529b3c4b5f26d18224791c9d21e6823e8983ee05)
 - `06 déc. 2026` · [nemo_faster_whisper_worker](https://github.com/Dasero197/nemo_faster_whisper_worker) · [feat: add SPDX license handling and tests for license metadata validation](https://github.com/Dasero197/nemo_faster_whisper_worker/commit/7c850fd08e46a5ff0d5294df8de265305699c52a)
 - `01 déc. 2026` · [docker_dev_stack](https://github.com/Dasero197/docker_dev_stack) · [feat: update OmniRoute service configuration to allow localhost access and add new environment variables](https://github.com/Dasero197/docker_dev_stack/commit/3ab59c79b3961a2a34e05dbbe6cf797141562817)
@@ -239,4 +239,4 @@ Pour découvrir les expériences les plus pertinentes selon votre besoin, consul
 
 <img height="18" alt="Profile views" src="https://komarev.com/ghpvc/?username=Dasero197&style=flat-square&color=6e7681">
 
-<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-31 07:51 UTC.</sub>
+<sub>Profil généré à partir de la projection publique de Reactive Resume et des métadonnées publiques GitHub · Dernière mise à jour : 2026-12-31 07:55 UTC.</sub>
